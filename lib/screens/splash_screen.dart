@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../services/token_storage.dart';
+import 'home_screen.dart';
 import 'login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -20,6 +22,20 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    _bootstrapAuth();
+  }
+
+  Future<void> _bootstrapAuth() async {
+    final tokens = await TokenStorage().getTokens();
+    if (!mounted) return;
+
+    if (tokens != null && tokens.accessToken.isNotEmpty) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
+      );
+      return;
+    }
+
     _startCountdown();
   }
 
